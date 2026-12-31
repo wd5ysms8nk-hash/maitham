@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>أحبج فطومة</title>
+<meta name="claude:search" content="باقة توليب وردية متحركة بستايل الخرز مع عبارة أحبج فطومة وكود ينكتب جوّه.">
+<style>:root{color-scheme:dark}html,body{margin:0;height:100%;background:#0b0604}body{display:flex;flex-direction:column;align-items:center;font-family:system-ui,sans-serif;box-sizing:border-box;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1{margin:14px 0 0;color:#ffd6e0;text-shadow:0 0 18px #ff6f9c;font-size:clamp(30px,10vw,52px);opacity:0;transition:opacity 1.5s}canvas{flex:1;min-height:0;max-width:100%;object-fit:contain;image-rendering:pixelated}
+pre{direction:ltr;text-align:left;width:min(94%,480px);height:22vh;margin:0;overflow:hidden;font:10px/1.5 monospace;color:#cdbfb8;white-space:pre-wrap;display:flex;flex-direction:column;justify-content:flex-end}</style></head>
+<body><h1>أحبج فطومة</h1><canvas width="720" height="960" aria-label="باقة توليب"></canvas><pre></pre>
+<script>
+const c=document.querySelector('canvas'),x=c.getContext('2d'),S=3,o=document.createElement('canvas');o.width=240;o.height=320;const g=o.getContext('2d');
+const b=document.createElement('canvas');b.width=b.height=S;const bg=b.getContext('2d');bg.strokeStyle='rgba(0,0,0,.45)';bg.strokeRect(.5,.5,S,S);bg.fillStyle='rgba(255,255,255,.28)';bg.fillRect(1,1,2,2);
+const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+const H=[];[[30,[52,72,92]],[44,[40,60,82,104]],[60,[33,50,72,94,111]],[75,[46,62,84,100]]].forEach(r=>r[1].forEach(v=>H.push([v,r[0]])));
+const P=Array.from({length:60},()=>[Math.random()*144,Math.random()*192,8+Math.random()*18,Math.random()*6]);
+function poly(p,f){g.fillStyle=f;g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.fill()}
+function petal(px,py,s,tip,w,h,f){g.fillStyle=f;g.beginPath();g.moveTo(px,py+s);g.bezierCurveTo(px-s*w,py+s*.75,px-s*w*.95,py-s*.6,px+tip,py-s*h);g.bezierCurveTo(px+s*w*.95,py-s*.6,px+s*w,py+s*.75,px,py+s);g.fill()}
+function tulip(px,py,r,col,op){const s=r*(.45+.55*op),grad=(a,b,c)=>{const l=g.createLinearGradient(0,py-s*1.3,0,py+s);l.addColorStop(0,a);l.addColorStop(.55,b);l.addColorStop(1,c);return l};
+petal(px,py,s,0,.8,1.35,grad(col[1],col[0],'#5e0f2a'));
+[-1,1].forEach(d=>{petal(px+d*s*.38*op,py+s*.04,s*.96,d*s*.4*op,.68,1.18,grad(col[2],col[1],col[0]));g.strokeStyle=col[0];g.lineWidth=.55;g.stroke()});
+petal(px,py+s*.14,s*.86,0,.78,1.12,grad('#fff0f3',col[1],col[0]));g.strokeStyle=col[0];g.lineWidth=.6;g.stroke();
+g.lineWidth=.45;[-.36,-.12,.14,.38].forEach(v=>{g.strokeStyle=v<0?'rgba(255,235,240,.65)':'rgba(130,20,55,.55)';g.beginPath();g.moveTo(px+v*s*.15,py+s*.9);g.quadraticCurveTo(px+v*s*1.5,py+s*.1,px+v*s*.6,py-s*.7);g.stroke()});
+g.fillStyle='rgba(255,255,255,.8)';g.fillRect(px-s*.3,py-s*.35,.8,s*.35)}
+function draw(t){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,240,320);g.setTransform(5/3,0,0,5/3,0,0);const k=ease(t/2),cx=72,by=146;
+poly([[cx,by],[cx-62*k,by-94*k],[cx-30*k,by-112*k],[cx+30*k,by-112*k],[cx+62*k,by-94*k]],'#96704c');
+const pos=H.map(([hx,hy],i)=>{const p=ease((t-.8-i*.12)/1.6);return[cx+(hx-cx)*p+Math.sin(t*1.4+i)*.7*p,by+(hy-by)*p,p,i]});
+pos.forEach(([px,py,p])=>{if(!p)return;g.strokeStyle='#467d3c';g.lineWidth=2;g.beginPath();g.moveTo(cx,by);g.quadraticCurveTo(cx,(by+py)/2,px,py+8);g.stroke();poly([[cx,by-20],[px-9,py+28],[px,py+10]],'#346430')});
+const baby=(n,rad)=>{for(let i=0;i<n;i++){const a=i*2.4,q=Math.sqrt((i+.5)/n)*rad,u=cx+Math.cos(a)*q*1.2,v=60+Math.sin(a)*q*.75,m=ease(t-2.5-i*.02);if(m){g.strokeStyle='#5c8a48';g.lineWidth=.5;g.beginPath();g.moveTo(cx,110);g.lineTo(u,v);g.stroke();g.fillStyle='#fff6ee';[[0,0],[1.6,.8],[-1,1.5]].forEach(([e,f])=>g.fillRect(u+e,v+f,1.4*m,1.4*m))}}};baby(46,50);
+pos.forEach(([px,py,p,i])=>p&&tulip(px,py,11*p+1,[['#a8264c','#e25278','#ffb0c2'],['#b8456a','#ee7894','#ffd0da'],['#8c1c40','#cd3e64','#f58aa4']][i%3],ease((t-2-i*.1)/2)));
+[[-1,'#c49e70'],[1,'#d6b282']].forEach(([d,f])=>poly([[cx,by+6],[cx+d*58*k,by+6-90*k],[cx+d*40*k,by+6-76*k],[cx-d*12*k,by+6-48*k]],f));
+poly([[cx-8,by],[cx+8,by],[cx+18*k,by+38*k],[cx-18*k,by+38*k]],'#cda676');
+g.strokeStyle='rgba(110,76,48,.6)';g.lineWidth=.6;[-1,1].forEach(d=>[0,1,2,3,4].forEach(j=>{g.beginPath();g.moveTo(cx+d*j*2,by);g.lineTo(cx+d*(14+j*9)*k,by-(32+j*11)*k);g.stroke()}));
+const r=ease(t-3);if(r){[-1,1].forEach(d=>{poly([[cx,by],[cx+d*24*r,by-11*r],[cx+d*26*r,by+8*r]],'#f06e8c');g.strokeStyle='#f06e8c';g.lineWidth=4;g.beginPath();g.moveTo(cx,by);g.lineTo(cx+d*10*r,by+18*r);g.lineTo(cx+d*17*r,by+34*r);g.stroke()});poly([[cx-5,by-4],[cx+5,by-4],[cx+5,by+4],[cx-5,by+4]],'#c84669')}
+P.forEach(([a,y,v,ph])=>{g.fillStyle='#d66987';g.fillRect(a+Math.sin(t*1.5+ph)*6,(y+v*t)%192,3,2)});
+x.clearRect(0,0,720,960);x.imageSmoothingEnabled=false;x.drawImage(o,0,0,720,960);x.globalCompositeOperation='source-atop';x.fillStyle=x.createPattern(b,'repeat');x.fillRect(0,0,720,960);x.globalCompositeOperation='source-over'}
+const code=(tulip.toString()+'\n'+draw.toString()).replace(/;/g,';\n'),pre=document.querySelector('pre'),span=pre.appendChild(document.createElement('span'));
+let t0;(function loop(n){t0??=n;const t=(n-t0)/1000;draw(t);span.textContent=code.slice(0,Math.floor(t*90)%code.length).slice(-900)+'▌';if(t>4)document.querySelector('h1').style.opacity=1;requestAnimationFrame(loop)})(performance.now());
+c.onclick=()=>t0=undefined;
+</script></body></html>
